@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ChatClient</class>
+ <widget class="QWidget" name="ChatClient">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>700</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Qt文件传输聊天客户端</string>
+  </property>
+  <!-- 主垂直布局（无stretch/list，避免低版本兼容问题） -->
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <!-- 1. 聊天消息显示区域 -->
+   <item>
+    <widget class="QTextEdit" name="txtMessageDisplay">
+     <property name="readOnly">
+      <bool>true</bool>
+     </property>
+     <property name="placeholderText">
+      <string>聊天记录/系统提示显示区域...</string>
+     </property>
+    </widget>
+   </item>
+   <!-- 2. 服务器连接配置行 -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_Connect">
+     <item>
+      <widget class="QLineEdit" name="txtServerIP">
+       <property name="text">
+        <string>127.0.0.1</string>
+       </property>
+       <property name="placeholderText">
+        <string>服务器IP</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLineEdit" name="txtServerPort">
+       <property name="text">
+        <string>8888</string>
+       </property>
+       <property name="placeholderText">
+        <string>服务器端口</string>
+       </property>
+       <property name="maxLength">
+        <number>5</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnConnect">
+       <property name="text">
+        <string>连接服务器</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <!-- 3. 聊天消息输入+发送行 -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_Message">
+     <item>
+      <widget class="QLineEdit" name="txtMessageInput">
+       <property name="placeholderText">
+        <string>输入聊天消息...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSendMessage">
+       <property name="text">
+        <string>发送消息</string>
+       </property>
+       <property name="enabled">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <!-- 4. 文件操作区域（文件列表+功能按钮） -->
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_File">
+     <!-- 左侧：服务器文件列表（移除placeholderText，解决编译错误） -->
+     <item>
+      <widget class="QListWidget" name="listFileList">
+       <property name="selectionMode">
+        <enum>QAbstractItemView::SingleSelection</enum>
+       </property>
+      </widget>
+     </item>
+     <!-- 右侧：文件操作按钮（垂直排列） -->
+     <item>
+      <layout class="QVBoxLayout" name="verticalLayout_FileBtn">
+       <item>
+        <widget class="QPushButton" name="btnUploadFile">
+         <property name="text">
+          <string>上传文件</string>
+         </property>
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnGetFileList">
+         <property name="text">
+          <string>获取文件列表</string>
+         </property>
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnDownloadFile">
+         <property name="text">
+          <string>下载选中文件</string>
+         </property>
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <!-- 占位项，让按钮靠上排列 -->
+       <item>
+        <spacer name="verticalSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
+    </layout>
+   </item>
+   <!-- 5. 状态提示行 -->
+   <item>
+    <widget class="QLabel" name="labelStatus">
+     <property name="text">
+      <string>状态：未连接服务器</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
