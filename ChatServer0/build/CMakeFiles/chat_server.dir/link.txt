@@ -1,1 +1,1 @@
-/usr/bin/c++  -Wall -Wextra -O2 -D_POSIX_C_SOURCE=200809L CMakeFiles/chat_server.dir/src/main.cpp.o -o bin/chat_server  -lpthread 
+/usr/bin/c++  -Wall -Wextra -O2 -D_POSIX_C_SOURCE=200809L CMakeFiles/chat_server.dir/src/chat_server.cpp.o CMakeFiles/chat_server.dir/src/file_manager.cpp.o CMakeFiles/chat_server.dir/src/main.cpp.o -o bin/chat_server  -lpthread 

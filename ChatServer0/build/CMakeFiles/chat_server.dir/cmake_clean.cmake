@@ -1,4 +1,8 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/chat_server.dir/src/chat_server.cpp.o"
+  "CMakeFiles/chat_server.dir/src/chat_server.cpp.o.d"
+  "CMakeFiles/chat_server.dir/src/file_manager.cpp.o"
+  "CMakeFiles/chat_server.dir/src/file_manager.cpp.o.d"
   "CMakeFiles/chat_server.dir/src/main.cpp.o"
   "CMakeFiles/chat_server.dir/src/main.cpp.o.d"
   "bin/chat_server"

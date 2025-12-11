@@ -6,10 +6,7 @@
 #include <sys/epoll.h>
 #include "client.h"
 #include "file_manager.h"
-
-const int MAX_CLIENT_NUM = 1024;
-// 默认服务端端口
-const int DEFAULT_PORT   = 8888;
+#include "protocol.h"
 
 class ChatServer
 {
@@ -25,6 +22,19 @@ private:
     void HandleNewConnection();
     void HandleClientData(std::shared_ptr<Client> client);
     void PushFileList(int clientFd);
+    void CloseClinet(int clientFd);
+    void HandleRecvData(std::shared_ptr<Client> client);
+    void CleanClientData(std::shared_ptr<Client> client);
+
+    // 客户端消息处理
+    void HandleFileUpload(std::shared_ptr<Client> client);
+    void HandleChatMsg(std::shared_ptr<Client> client);
+
+    // 广播消息
+    void BroadcastChatMsg(std::shared_ptr<Client> client);
+
+    // 主循环
+    void RunTask();
 
 private:
     uint16_t                                         _port;                   // 服务端端口
@@ -33,4 +43,5 @@ private:
     struct epoll_event                               _events[MAX_CLIENT_NUM]; // epoll事件数组
     std::unordered_map<int, std::shared_ptr<Client>> _clients;                // fd - client
     FileManager                                      _fileManager;
+    std::mutex                                       _clientMtx;
 };
